@@ -1,5 +1,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var storageKey = 'site-theme';
+    var root = document.documentElement;
+    var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    var storedTheme = null;
+
+    try {
+      storedTheme = window.localStorage.getItem(storageKey);
+    } catch (error) {
+      storedTheme = null;
+    }
+
+    var activeTheme = storedTheme || (mediaQuery.matches ? 'dark' : 'light');
+    root.setAttribute('data-theme', activeTheme);
+
+    function updateToggle(toggle, theme) {
+      var nextTheme = theme === 'dark' ? 'light' : 'dark';
+      var label = 'Switch to ' + nextTheme + ' mode';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+      toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+
+      updateToggle(toggle, root.getAttribute('data-theme'));
+
+      toggle.addEventListener('click', function () {
+        var currentTheme = root.getAttribute('data-theme');
+        var nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', nextTheme);
+
+        try {
+          window.localStorage.setItem(storageKey, nextTheme);
+        } catch (error) {
+          // The selected theme still applies for the current page.
+        }
+
+        updateToggle(toggle, nextTheme);
+      });
+    });
+  })();
+</script>
 <!--
   The above 2 meta tags *must* come first in the <head>
   to consistently ensure proper document rendering.
