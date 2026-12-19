@@ -1,3 +1,16 @@
+- name: CelerLog
+  id: 4
+  description: >
+    The log parser is designed to speed up LLM-based log parsing by dynamically routing logs to a statistical processor or an LLM-based processor.
+  date: true
+  link: https://github.com/shanshw/CelerLog
+  image:  /assets/img/projects/celerlog.png
+  implementation:
+    - Python
+  tech:
+    - Log Parsing
+    - LLMs
+
 - name: LogFold
   id: 3
   description: >
@@ -8,8 +21,9 @@
   implementation:
     - Rust
     - C++
-  tech: 
-    - Encoding
+  tech:
+    - Structure-aware Encoding
+    - Infrastructure
 
 
 - name: ConfLogger

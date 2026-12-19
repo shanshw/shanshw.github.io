@@ -4,10 +4,14 @@ permalink: /news.html
 title: Updating News
 description: Get to know what I'm up 
 header-img: 
-last-updated: 2024-03-02 4:47 PM
+last-updated: 2026-12-19 8:10 PM
 ---
 
 <h1 class="mx-auto" style="font-family:Courgette;">{{ page.title }}</h1>
+
+*[2026/12]* 🎉 One first-authored paper on efficient log parsing has been accepted by **ICSE 2027**!
+
+*[2026/06]* 🎉 Two co-authored papers have been accepted by **ASE 2026**!
 
 *[2025/12]* 🎉 One first-authored paper on effective log compression has been accepted by **ICSE 2026**! Please check for the <a href="https://arxiv.org/pdf/2603.20618" class="highlighted">preprint</a>!
 

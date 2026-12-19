@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "A Jekyll theme for academics",
   "scripts": {
+    "start": "bundle exec jekyll serve --host 127.0.0.1 --port 4000",
+    "build": "bundle exec jekyll build",
     "test": "test"
   },
   "repository": {

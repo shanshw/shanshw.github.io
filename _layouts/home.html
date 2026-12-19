@@ -99,7 +99,14 @@ layout: default
           {% if section.name == "Publications" %}
           <div class="tab-pane active overflow-auto" id="{{section.id}}" role="tabpanel">
             <p><i>{{section.description}}</i></p>
-            <div class="card-text" style="width: 100%;">{% bibliography -f papers --query @*[selected=1] %}</div>
+            <div class="card-text" style="width: 100%;">
+              {% nocite shan2026celerlog %}
+              {% nocite shan2025logfold %}
+              {% nocite shan2025conflogger %}
+              {% nocite DBLP:conf/issta/ShanH000Z24 %}
+              {% nocite su2026microagent %}
+              {% bibliography -f papers --cited_in_order --clear %}
+            </div>
             <p class="text-center mt-3">
               <a href="/publications.html" class="highlighted">View All Publications</a>
             </p>
@@ -108,6 +115,10 @@ layout: default
           <div class="tab-pane active overflow-auto" id="{{section.id}}" role="tabpanel">
             <p><i>{{section.description}}</i></p>
             <div class="card-text">
+              <p><strong>[2026/12]</strong> 🎉 One first-authored paper on efficient log parsing has been accepted
+                by <strong>ICSE 2027</strong>!</p>
+              <p><strong>[2026/06]</strong> 🎉 Two co-authored papers have been accepted by
+                <strong>ASE 2026</strong>!</p>
               <p><strong>[2025/12]</strong> 🎉 One first-authored paper on effective log compression has been accepted
                 by <strong>ICSE 2026</strong>! Please check for the <a href="https://arxiv.org/pdf/2603.20618"
                   class="highlighted">preprint</a>!</p>
@@ -134,7 +145,14 @@ layout: default
           {% if section.name == "Publications" %}
           <div class="tab-pane overflow-auto" id="{{section.id}}" role="tabpanel" aria-labelledby="{{section.id}}-tab">
             <p><i>{{section.description}}</i></p>
-            <p class="card-text">{% bibliography -f papers --query @*[selected=1] %}</p>
+            <p class="card-text">
+              {% nocite shan2026celerlog %}
+              {% nocite shan2025logfold %}
+              {% nocite shan2025conflogger %}
+              {% nocite DBLP:conf/issta/ShanH000Z24 %}
+              {% nocite su2026microagent %}
+              {% bibliography -f papers --cited_in_order --clear %}
+            </p>
             <p class="text-center mt-3">
               <a href="/publications.html" class="highlighted">View All Publications</a>
             </p>
@@ -281,6 +299,11 @@ layout: default
 
   <style>
     /* 为不同项目设置不同的图片尺寸 */
+    .project-image[alt="CelerLog"] {
+      max-width: 450px !important;
+      max-height: 220px !important;
+    }
+
     .project-image[alt="ConfLogger"] {
       max-width: 250px !important;
       max-height: 300px !important;

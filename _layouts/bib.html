@@ -7,6 +7,9 @@
     {{reference}}
     {% else %}
     <div class="title font-weight-bold">{{entry.title}}</div>
+    {% if entry.award %}
+    <div class="award" style="margin-top: 4px; margin-bottom: 4px; color: #e6b800;">🏆 <strong style="color: #e6b800;">{{ entry.award }}</strong></div>
+    {% endif %}
     <div class="author">
       {% for author in entry.author_array %}
       {% if forloop.length == 1 %}
@@ -43,9 +46,29 @@
 
     <div class="periodical">
       {% if entry.type == "article" %}
-      <em>{{entry.journal}}</em>
+      {% assign venue_html = entry.journal %}
+      {% if entry.abbr %}
+      {% assign abbr_parts = entry.abbr | split: " " %}
+      {% assign conf_name = abbr_parts[0] %}
+      {% assign short_year = abbr_parts[1] | remove: "'" | remove: "’" %}
+      {% assign full_year = short_year | prepend: "20" %}
+      {% assign venue_match = conf_name | append: " " | append: full_year %}
+      {% capture venue_bold %}<strong>{{ entry.abbr }}</strong>{% endcapture %}
+      {% assign venue_html = venue_html | replace: venue_match, venue_bold %}
+      {% endif %}
+      <em>{{ venue_html }}</em>
       {% elsif entry.type == "inproceedings" %}
-      <em>In {{entry.booktitle}}</em>
+      {% assign venue_html = entry.booktitle %}
+      {% if entry.abbr %}
+      {% assign abbr_parts = entry.abbr | split: " " %}
+      {% assign conf_name = abbr_parts[0] %}
+      {% assign short_year = abbr_parts[1] | remove: "'" | remove: "’" %}
+      {% assign full_year = short_year | prepend: "20" %}
+      {% assign venue_match = conf_name | append: " " | append: full_year %}
+      {% capture venue_bold %}<strong>{{ entry.abbr }}</strong>{% endcapture %}
+      {% assign venue_html = venue_html | replace: venue_match, venue_bold %}
+      {% endif %}
+      <em>In {{ venue_html }}</em>
       {% endif %}
       <!-- {% if entry.year %} -->
       <!-- {{entry.year}} -->
