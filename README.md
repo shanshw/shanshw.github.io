@@ -2,7 +2,7 @@ Homepage. Thanks for [the open-source jekyll theme](https://github.com/tcbutler3
 
 ## Local preview
 
-Use Ruby 3.2 and Bundler. On first setup, install the dependencies:
+Use Ruby 3.2 (any 3.2.x patch release) and Bundler. On first setup, install the dependencies:
 
 ```sh
 bundle install
